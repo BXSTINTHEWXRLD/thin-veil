@@ -1,0 +1,32 @@
+name: build-mac
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: >
+          cmake -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          -DVEIL_COPY_AFTER_BUILD=OFF
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          find build -maxdepth 5 \( -name "*.vst3" -o -name "*.component" \) -exec cp -R {} dist/ \;
+          cd dist && zip -r ../THINVEIL-mac.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: THINVEIL-mac
+          path: THINVEIL-mac.zip
