@@ -12,7 +12,7 @@ jobs:
 
       - name: Configure
         run: >
-          cmake -B build
+          cmake -S "ThinVeil 2" -B build
           -DCMAKE_BUILD_TYPE=Release
           -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
           -DVEIL_COPY_AFTER_BUILD=OFF
